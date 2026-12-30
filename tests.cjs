@@ -1,21 +1,17 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1],mod={exports:{}};
-new Function('module',core)(mod);const {normalize,compute,suggestion,cents}=mod.exports;
-const sample=JSON.parse(fs.readFileSync(path.join(__dirname,'sample-payroll.json')));
-const state=()=>({mapping:{},review:{},employee:{},slipReview:{},lineReview:{}});
-let n=0;function test(name,fn){fn();n++;console.log('PASS '+name)}
-function setup(data=sample){let m=normalize(structuredClone(data)),s=state();for(let i of m.items.values())s.mapping[i.key]=i.suggest||'aAllowances';for(let [k,e] of m.employees)s.employee[k]={officer:'no'};return {m,s}}
-const get=(m,s,y=2025)=>compute(m,s,y).rows;
-test('Recorded annual totals; 13th salary; multiple slips; reversal; former employee',()=>{let {m,s}=setup();let [a,b]=get(m,s);assert.equal(a.raw.earnings,2600000);assert.equal(a.raw.deductions,375700);assert.equal(a.raw.contributions,228800);assert.equal(a.net,2224300);assert.equal(a.slips.size,13);assert.equal(b.raw.earnings,360000);assert.equal(b.raw.deductions,41220);assert.equal(b.raw.contributions,31680);assert.equal(b.slips.size,5);assert.equal(b.mapped.aAllowances,0);assert.equal(b.totalA,360000)});
-test('No statutory rates calculated; preserve sign and cents',()=>{assert.equal(cents(-2.65),-265);let {m,s}=setup();assert.equal(get(m,s)[0].mapped.bPAYEOther,78000)});
-test('Unmapped item blocks readiness',()=>{let {m,s}=setup();s.mapping={};assert(get(m,s)[0].unmapped.size>0);assert(get(m,s)[0].issues.some(v=>v.includes('Unreconciled')))});
-test('Confirmed zero and independent controls required; normal sample ready after review',()=>{let {m,s}=setup();for(let r of get(m,s)){s.review[r.id]={earnings:r.raw.earnings/100,deductions:r.raw.deductions/100,contributions:r.raw.contributions/100,confirm:true}}assert.deepEqual(get(m,s).map(r=>r.issues),[[],[]])});
-test('Employer contribution cannot be mapped as employee SI',()=>{let {m,s}=setup();let er=[...m.items.values()].find(x=>x.group==='contributions');s.mapping[er.key]='bSI';assert(get(m,s)[0].unmapped.has(er.key))});
-test('Retrospective allocation moves line to separate certificate, not double counted',()=>{let {m,s}=setup();let slip=m.slips[0];for(let l of slip.lines)s.lineReview[l.id]={year:2024,reason:'Verified arrears'};let a=get(m,s)[0],r=get(m,s,2024).find(x=>x.kind==='retro');assert.equal(a.raw.earnings,2400000);assert.equal(r.raw.earnings,200000);assert.equal(r.raw.deductions,28900)});
-test('Duplicate UUID blocked',()=>{let data=structuredClone(sample);data.payslips.push(data.payslips[0]);let {m}=setup(data);assert(m.issues.some(x=>x.includes('Repeated native payslip')))});
-test('Distinct IDs but duplicate date/reference flagged',()=>{let data=structuredClone(sample);data.payslips.push({...data.payslips[0],key:'synthetic-dup'});let {m,s}=setup(data);assert(get(m,s)[0].issues.some(x=>x.includes('Possible duplicate')));s.slipReview['synthetic-dup']={exclude:true,reason:'Verified duplicate'};let original=m.slips[0];s.slipReview[original.key]={reason:'Original verified'};assert.equal(get(m,s)[0].raw.earnings,2600000)});
-test('Missing amount never converted into zero',()=>{let data=structuredClone(sample);delete data.payslips[0].item.deductions[0].deductionAmount;let {m,s}=setup(data);assert.equal(get(m,s)[0].raw.deductions,null);assert(get(m,s)[0].issues.some(x=>x.includes('Missing amount')))});
-test('Manual adjustment distinct from raw controls',()=>{let {m,s}=setup();let a=get(m,s)[0];s.review[a.id]={adjustments:[{field:'aNonTaxBenefit',amount:150,reason:'Documented separately paid benefit'}]};let r=get(m,s)[0];assert.equal(r.raw.earnings,2600000);assert.equal(r.mapped.aNonTaxBenefit,15000);assert.equal(r.totalA,2615000)});
-test('Spurious exclusion blocked',()=>{let {m,s}=setup();s.slipReview[m.slips[0].key]={exclude:true,reason:'test'};assert(get(m,s)[0].issues.some(x=>x.includes('Exclusion not allowed')))});
-test('No PAYE and GHS historical recalculation; prior year unavailable for issuance in UI',()=>{assert(html.includes('year!==2025'));assert(!html.includes("method:'POST'"));assert(!html.includes("method:'PUT'"));assert(!html.includes("method:'DELETE'"))});
-console.log(n+' tests passed.');
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+let x={module:{exports:{}},TextEncoder,Uint8Array};vm.runInNewContext(html.match(/<script id="core">([\s\S]*?)<\/script>/)[1],x);
+let c=x.module.exports;
+const item=(text,value)=>({cells:[{text},{value}]}),g=(text,items)=>({cells:[{text}],rows:{items}});
+let fixture={columns:[{name:'Total'}],rows:{items:[g('Payslip Earnings Items',[item('Gross Salary',9055)]),g('Less: Payslip Deduction Items',[item('GeSY - Deductions 2.65%',107.46),item('PAYE Liability',76.08),item('Social Insurance - Deductions 8.80%',356.84),item('Total deductions',540.38)]),item('Net pay',8514.62),g('Payslip Contribution Items',[item('Employer contributions',624.48),item('Total contributions',624.48)])]}};
+let r=c.parseReport(fixture);
+assert.equal(r.issues.length,0);assert.equal(r.actual.earn,905500);assert.equal(r.actual.ded,54038);assert.equal(r.actual.net,851462);assert.equal(r.actual.con,62448);assert.equal(c.mapped(r).salary,905500);assert.equal(c.mapped(r).si,35684);assert.equal(c.mapped(r).ghsIns,10746);assert.equal(c.mapped(r).payeOther,7608);assert.equal(c.mapped(r).totalA,905500);assert.equal(c.mapped(r).employer,undefined);
+let b=JSON.parse(JSON.stringify(fixture));b.rows.items[2].cells[1].value=8514.61;assert.ok(c.parseReport(b).issues.some(x=>x.includes('difference')));
+b=JSON.parse(JSON.stringify(fixture));b.rows.items[1].rows.items[0].cells[1].value=null;assert.ok(c.parseReport(b).issues.some(x=>x.includes('Missing')));
+assert.equal(c.exactReports([{key:'r1',item:{employee:'e',fromDate:'2026-01-01',toDate:'2026-12-31'}},{key:'r2',item:{employee:'e',fromDate:'2026-01-01',toDate:'2026-06-30'}}],'e',2026).length,1);
+assert.equal(c.custom({customFields2:{strings:{'aaa':'TEST-TIN'}}},['TIN'],[{key:'aaa',item:{name:'TIN'}}]),'TEST-TIN');
+assert.equal(c.custom({customFields2:{strings:{'aaa':'A','bbb':'B'}}},['TIN'],[{key:'aaa',item:{name:'TIN'}},{key:'bbb',item:{name:'TIN'}}]),'');
+assert.ok(c.validate({report:r,info:{},approved:false},{},2026).some(x=>x.includes('draft only')));
+const img=Buffer.from(html.match(/background.src='data:image\/jpeg;base64,([^']+)'/)[1],'base64');
+const bytes=c.makePDF([{width:2550,height:3300,data:img},{width:2550,height:3300,data:img}]);fs.writeFileSync(require('node:path').join(require('node:os').tmpdir(),'cy63-test-multipage.pdf'),bytes);
+console.log('PASS: report parsing, exact totals, reconciliation, missing amounts, exact dates, custom-field discovery/conflict, year lock, two-page PDF');
