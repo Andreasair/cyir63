@@ -1,0 +1,747 @@
+{
+  "businessId": "CY63 SAMPLE BUSINESS (NOT REAL)",
+  "business": {
+    "name": "DEMO Payroll Ltd",
+    "address": "1 Sample Avenue, Cyprus",
+    "tin": "SAMPLE-TIN"
+  },
+  "currency": "EUR",
+  "employees": [
+    {
+      "key": "6e901596-386f-5a57-b72f-264e18c22111",
+      "item": {
+        "name": "Alex Demo",
+        "inactive": false,
+        "address": "10 Sample Street, Nicosia",
+        "customFields2": {
+          "strings": {
+            "TD7 serial number": "001",
+            "TIN": "DEMO-TIN-01",
+            "Social Insurance number": "DEMO-SI-01"
+          },
+          "dates": {
+            "Start date": "2025-01-01"
+          }
+        }
+      }
+    },
+    {
+      "key": "91b9ec70-25f5-5916-9355-782a79527a9c",
+      "item": {
+        "name": "Casey Example",
+        "inactive": true,
+        "address": "20 Example Street, Limassol",
+        "customFields2": {
+          "strings": {
+            "TD7 serial number": "002",
+            "TIN": "DEMO-TIN-02",
+            "Social Insurance number": "DEMO-SI-02"
+          },
+          "dates": {
+            "Start date": "2025-01-01",
+            "Termination date": "2025-03-31"
+          }
+        }
+      }
+    }
+  ],
+  "defs": [],
+  "earnings": [
+    {
+      "key": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+      "item": {
+        "name": "Gross Salary"
+      }
+    },
+    {
+      "key": "9a3488ad-a25b-5405-ac79-7713e735fc75",
+      "item": {
+        "name": "13th Salary"
+      }
+    },
+    {
+      "key": "77817d49-22c3-5b67-a875-899e7c368c29",
+      "item": {
+        "name": "Bonus"
+      }
+    }
+  ],
+  "deductions": [
+    {
+      "key": "652a89cc-d604-58c1-92a7-dc878b326e41",
+      "item": {
+        "name": "Social Insurance - Deductions 8.80%"
+      }
+    },
+    {
+      "key": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+      "item": {
+        "name": "GeSY - Deductions 2.65%"
+      }
+    },
+    {
+      "key": "b4320735-07e0-5a53-9627-365925b154be",
+      "item": {
+        "name": "PAYE"
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "key": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+      "item": {
+        "name": "Social Insurance - Contributions 8.80%"
+      }
+    }
+  ],
+  "payslips": [
+    {
+      "key": "92824761-360d-504a-b450-9ed7820b558a",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-01-28",
+        "reference": "A-1",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "9bc4ef02-2ba3-5a0d-8ca9-194cb25021b0",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-02-28",
+        "reference": "A-2",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "16a28389-c9f8-5f9f-a933-6dac46feb6ec",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-03-28",
+        "reference": "A-3",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "62d05c97-47cb-5671-af73-bf4c4af1afcc",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-04-28",
+        "reference": "A-4",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "703029c8-c61c-5ff7-a831-f933599133a6",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-05-28",
+        "reference": "A-5",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "6d2d7d92-5e43-5d30-8184-8e00ccebb43a",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-06-28",
+        "reference": "A-6",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "7f5384c3-783b-5d0a-8398-da13af76da53",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-07-28",
+        "reference": "A-7",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "ae9a08f4-3388-576c-ae6c-410ea1c1ce68",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-08-28",
+        "reference": "A-8",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "9af137c4-7240-553a-b3e3-b61aee1854a9",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-09-28",
+        "reference": "A-9",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "1fcc4c14-eed0-5132-ae2e-18ed57859f34",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-10-28",
+        "reference": "A-10",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "d67782a0-d811-5d13-8893-c29aeff474bd",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-11-28",
+        "reference": "A-11",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "d4ae24d3-26eb-59af-90d5-ea9d8b3bc724",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-12-28",
+        "reference": "A-12",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "c8afb4e8-a961-5b13-b903-8fadac26ef35",
+      "item": {
+        "employee": "6e901596-386f-5a57-b72f-264e18c22111",
+        "date": "2025-12-29",
+        "reference": "A-extra",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "9a3488ad-a25b-5405-ac79-7713e735fc75",
+            "units": 1,
+            "unitPrice": 2000
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 176
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 53
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 60
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 176
+          }
+        ]
+      }
+    },
+    {
+      "key": "b1655dd7-187e-501d-a5f2-f33ad498d413",
+      "item": {
+        "employee": "91b9ec70-25f5-5916-9355-782a79527a9c",
+        "date": "2025-01-27",
+        "reference": "B-1",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 1200
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 105.6
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 31.8
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 0
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 105.6
+          }
+        ]
+      }
+    },
+    {
+      "key": "f0337d3c-049f-5a95-ac8e-2d785012c033",
+      "item": {
+        "employee": "91b9ec70-25f5-5916-9355-782a79527a9c",
+        "date": "2025-02-27",
+        "reference": "B-2",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 1200
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 105.6
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 31.8
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 0
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 105.6
+          }
+        ]
+      }
+    },
+    {
+      "key": "f71b0a4a-4597-5e54-b5a4-59a5f4fedd1b",
+      "item": {
+        "employee": "91b9ec70-25f5-5916-9355-782a79527a9c",
+        "date": "2025-03-27",
+        "reference": "B-3",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "054c6024-bc82-5ce6-87f8-94df412ef12b",
+            "units": 1,
+            "unitPrice": 1200
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 105.6
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 31.8
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 0
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 105.6
+          }
+        ]
+      }
+    },
+    {
+      "key": "6738f0bf-6474-575f-86e7-701ecf339d30",
+      "item": {
+        "employee": "91b9ec70-25f5-5916-9355-782a79527a9c",
+        "date": "2025-03-28",
+        "reference": "B-bonus",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "77817d49-22c3-5b67-a875-899e7c368c29",
+            "units": 1,
+            "unitPrice": 100
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": 8.8
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": 2.65
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 0
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": 8.8
+          }
+        ]
+      }
+    },
+    {
+      "key": "d6353fda-9f55-584a-8092-0991324eaff8",
+      "item": {
+        "employee": "91b9ec70-25f5-5916-9355-782a79527a9c",
+        "date": "2025-03-29",
+        "reference": "B-reversal",
+        "description": "Sample recorded payroll",
+        "earnings": [
+          {
+            "item": "77817d49-22c3-5b67-a875-899e7c368c29",
+            "units": 1,
+            "unitPrice": -100
+          }
+        ],
+        "deductions": [
+          {
+            "item": "652a89cc-d604-58c1-92a7-dc878b326e41",
+            "deductionAmount": -8.8
+          },
+          {
+            "item": "c5ad4059-0172-5ffa-b476-d5a61b7619c3",
+            "deductionAmount": -2.65
+          },
+          {
+            "item": "b4320735-07e0-5a53-9627-365925b154be",
+            "deductionAmount": 0
+          }
+        ],
+        "contributions": [
+          {
+            "item": "21a34494-bc0c-5f6a-8ba7-ade196252c90",
+            "contributionAmount": -8.8
+          }
+        ]
+      }
+    }
+  ]
+}
